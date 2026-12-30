@@ -12,7 +12,8 @@ env:
 jobs:
   validate:
     name: Validate Contract
-    runs-on: ubuntu-latest
+    # The pinned interfacectl Playwright build lacks Chromium for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pull-requests: read
@@ -136,7 +137,8 @@ jobs:
 
   onboarding-browser-smoke:
     name: Onboarding Browser Smoke
-    runs-on: ubuntu-latest
+    # The pinned interfacectl Playwright build lacks Chromium for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     continue-on-error: true
     permissions:
       contents: read
