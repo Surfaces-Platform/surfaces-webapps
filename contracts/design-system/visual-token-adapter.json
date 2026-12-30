@@ -1,19 +1,17 @@
 {
   "contractId": "surfaces.design-contract.v1",
   "version": "1.0.0",
-  "artifact": "visual-token-adapter",
   "sourceUri": "https://surfaces.systems/design-system/visual-token-adapter.json",
-  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "artifact": "visual-token-adapter",
   "mode": "external_design_system",
-  "purpose": "Define Surfaces visual token, typography, and icon evidence for generated interface review.",
+  "target": "surfaces-web",
+  "theme": "light",
   "token_families": [
     "surface",
     "text",
     "border",
     "focus",
-    "status",
-    "spacing",
-    "radius"
+    "action"
   ],
   "token_roles": [
     {
@@ -21,88 +19,275 @@
       "families": [
         "surface"
       ],
-      "usage": "Primary application background."
+      "path": "theme.light.surface.canvas"
     },
     {
-      "role": "surface.panel",
+      "role": "surface.raised",
       "families": [
-        "surface",
-        "border"
+        "surface"
       ],
-      "usage": "Bounded review, evidence, and reference regions."
+      "path": "theme.light.surface.raised"
+    },
+    {
+      "role": "surface.subtle",
+      "families": [
+        "surface"
+      ],
+      "path": "theme.light.surface.subtle"
     },
     {
       "role": "text.primary",
       "families": [
         "text"
       ],
-      "usage": "Primary readable copy."
+      "path": "theme.light.text.primary"
     },
     {
-      "role": "status.attention",
+      "role": "text.secondary",
       "families": [
-        "status"
+        "text"
       ],
-      "usage": "Evidence or gate state that needs operator attention."
+      "path": "theme.light.text.secondary"
+    },
+    {
+      "role": "text.subtle",
+      "families": [
+        "text"
+      ],
+      "path": "theme.light.text.subtle"
+    },
+    {
+      "role": "text.inverse",
+      "families": [
+        "text"
+      ],
+      "path": "theme.light.text.inverse"
+    },
+    {
+      "role": "border.default",
+      "families": [
+        "border"
+      ],
+      "path": "theme.light.border.default"
+    },
+    {
+      "role": "border.strong",
+      "families": [
+        "border"
+      ],
+      "path": "theme.light.border.strong"
+    },
+    {
+      "role": "focus.ring",
+      "families": [
+        "focus"
+      ],
+      "path": "theme.light.focus.ring"
+    },
+    {
+      "role": "focus.accent",
+      "families": [
+        "focus"
+      ],
+      "path": "theme.light.focus.accent"
+    },
+    {
+      "role": "action.primaryBackground",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.primaryBackground"
+    },
+    {
+      "role": "action.primaryText",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.primaryText"
+    },
+    {
+      "role": "action.primaryHover",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.primaryHover"
+    },
+    {
+      "role": "action.secondaryBackground",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.secondaryBackground"
+    },
+    {
+      "role": "action.secondaryText",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.secondaryText"
+    },
+    {
+      "role": "action.secondaryBorder",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.secondaryBorder"
+    },
+    {
+      "role": "action.secondaryHover",
+      "families": [
+        "action"
+      ],
+      "path": "theme.light.action.secondaryHover"
     }
   ],
+  "aliases": {
+    "surface.panel": "surface.raised"
+  },
   "css_custom_properties": [
     {
-      "name": "--surfaces-color-canvas",
-      "role": "surface.canvas"
+      "name": "--sp-ui-bg",
+      "role": "surface.canvas",
+      "value": "#F7F6F2"
     },
     {
-      "name": "--surfaces-color-panel",
-      "role": "surface.panel"
+      "name": "--sp-ui-surface",
+      "role": "surface.raised",
+      "value": "#FFFFFF"
     },
     {
-      "name": "--surfaces-color-text",
-      "role": "text.primary"
+      "name": "--sp-ui-surface-subtle",
+      "role": "surface.subtle",
+      "value": "#F7F6F2"
     },
     {
-      "name": "--surfaces-color-border",
-      "role": "border.default"
+      "name": "--sp-ui-fg",
+      "role": "text.primary",
+      "value": "#0B0D0E"
     },
     {
-      "name": "--surfaces-color-focus",
-      "role": "focus.ring"
+      "name": "--sp-ui-fg-secondary",
+      "role": "text.secondary",
+      "value": "#3C4145"
+    },
+    {
+      "name": "--sp-ui-fg-muted",
+      "role": "text.subtle",
+      "value": "#555B60"
+    },
+    {
+      "name": "--sp-ui-fg-inverse",
+      "role": "text.inverse",
+      "value": "#F7F6F2"
+    },
+    {
+      "name": "--sp-ui-border",
+      "role": "border.default",
+      "value": "#DAD7CF"
+    },
+    {
+      "name": "--sp-ui-border-strong",
+      "role": "border.strong",
+      "value": "#0B0D0E"
+    },
+    {
+      "name": "--sp-ui-focus-ring",
+      "role": "focus.ring",
+      "value": "#0B0D0E"
+    },
+    {
+      "name": "--sp-ui-focus-accent",
+      "role": "focus.accent",
+      "value": "#00A7C8"
+    },
+    {
+      "name": "--sp-ui-action",
+      "role": "action.primaryBackground",
+      "value": "#0B0D0E"
+    },
+    {
+      "name": "--sp-ui-action-fg",
+      "role": "action.primaryText",
+      "value": "#F7F6F2"
+    },
+    {
+      "name": "--sp-ui-action-hover",
+      "role": "action.primaryHover",
+      "value": "#3C4145"
+    },
+    {
+      "name": "--sp-ui-secondary",
+      "role": "action.secondaryBackground",
+      "value": "#FFFFFF"
+    },
+    {
+      "name": "--sp-ui-secondary-fg",
+      "role": "action.secondaryText",
+      "value": "#0B0D0E"
+    },
+    {
+      "name": "--sp-ui-secondary-border",
+      "role": "action.secondaryBorder",
+      "value": "#0B0D0E"
+    },
+    {
+      "name": "--sp-ui-secondary-hover",
+      "role": "action.secondaryHover",
+      "value": "#F7F6F2"
     }
   ],
   "font_roles": [
     {
       "role": "body",
-      "stack": "var(--font-geist-sans), Inter, Arial, sans-serif",
-      "usage": "Default interface copy."
+      "name": "--sp-font-sans",
+      "stack": "Geist, Inter, Arial, sans-serif",
+      "css": "var(--sp-font-sans)"
     },
     {
       "role": "mono",
-      "stack": "var(--font-geist-mono), JetBrains Mono, monospace",
-      "usage": "Contract ids, hashes, and diagnostic values."
+      "name": "--sp-font-mono",
+      "stack": "Geist Mono, SFMono-Regular, Consolas, monospace",
+      "css": "var(--sp-font-mono)"
     }
   ],
-  "icon_roles": [
-    "action",
-    "status",
-    "navigation",
-    "evidence"
-  ],
   "icon_catalog": {
-    "source": "surfaces-design-contract",
-    "library": "lucide",
-    "package": "lucide-react",
-    "version": "repo-approved",
+    "source": "@heroicons/react/24/outline",
+    "policy": "strict",
+    "library": "Heroicons",
+    "package": "@heroicons/react",
+    "version": "2.2.0",
+    "wrapper": "@surfaces/ui/components/Icon",
     "icon_count": 12,
-    "license": "ISC",
-    "notice": "Use only icons documented by the active Surfaces contract package."
+    "exports": [
+      "ArrowTopRightOnSquareIcon",
+      "Bars3Icon",
+      "CheckCircleIcon",
+      "ChevronDownIcon",
+      "ChevronLeftIcon",
+      "ChevronRightIcon",
+      "Cog6ToothIcon",
+      "DocumentTextIcon",
+      "ExclamationTriangleIcon",
+      "HomeIcon",
+      "InformationCircleIcon",
+      "XMarkIcon"
+    ]
+  },
+  "reference_page": {
+    "body": "--font-inter",
+    "focus": "--sp-ui-focus-ring"
+  },
+  "status": {
+    "status.attention": "Use a visible Needs review label with text.primary. This is a review state without a dedicated color token."
   },
   "evidence_expectations": [
-    "Name the token roles used by the candidate.",
-    "Confirm typography and icon assets come from this active source.",
-    "Attach contrast, focus, and state evidence when tokens affect readability or operation."
+    "Identify the token roles, font stacks and icon exports used.",
+    "Show focus, contrast and readable state labels. Use Proof Cyan only as a supporting signal."
   ],
   "failure_signals": [
-    "Local visual tokens replace Surfaces token roles.",
-    "Remote font or icon sources appear without contract authority.",
-    "JudgmentKit fixture tokens or icons are used as a visual source."
-  ]
+    "Unresolved token or font role.",
+    "Icon outside the shared catalog.",
+    "Color as the only status cue."
+  ],
+  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5"
 }

@@ -50,6 +50,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       
+      - name: Check the Surfaces design contract and its drift tests
+        run: |
+          pnpm run validate:design-contract
+          pnpm run test:design-contract
+
       - name: Build interfacectl
         run: pnpm run interfacectl:build
 

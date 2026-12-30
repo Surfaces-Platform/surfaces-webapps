@@ -3,39 +3,68 @@
   "version": "1.0.0",
   "artifact": "pattern-contracts",
   "sourceUri": "https://surfaces.systems/design-system/pattern-contracts.json",
-  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5",
   "patterns": [
+    {
+      "id": "review_record",
+      "label": "Review Record",
+      "scope": "generated_screen",
+      "purpose": "Keep the rationale and accountable owner beside the generated screen.",
+      "required_regions": [
+        "screen",
+        "owner",
+        "source",
+        "behavior",
+        "rationale",
+        "question",
+        "next_step"
+      ]
+    },
+    {
+      "id": "approval_path",
+      "label": "Review Path",
+      "scope": "generated_screen",
+      "purpose": "Keep the decision and its owner visible through handoff.",
+      "required_regions": [
+        "screen",
+        "rationale",
+        "owner",
+        "review",
+        "decision"
+      ],
+      "steps": [
+        "Generate screen",
+        "Attach rationale",
+        "Name owner",
+        "Review before sharing",
+        "Carry decision forward"
+      ]
+    },
     {
       "id": "release_record",
       "label": "Release Record",
-      "purpose": "Show what changed, what evidence supports it, and what remains blocked.",
+      "scope": "release",
+      "purpose": "Record an actual release decision and remaining blockers.",
       "required_regions": [
         "summary",
+        "owner",
         "evidence",
+        "gate_status",
         "decision",
         "next_action"
       ]
     },
     {
-      "id": "approval_path",
-      "label": "Approval Path",
-      "purpose": "Make decision ownership, gate status, and handoff state inspectable.",
-      "required_regions": [
-        "owner",
-        "reviewer",
-        "gate_status",
-        "handoff"
-      ]
-    },
-    {
       "id": "control_surface",
       "label": "Control Surface",
-      "purpose": "Expose controls with policy boundaries, audit state, and rollback context.",
+      "scope": "operations",
+      "purpose": "Explain operational controls and how to reverse changes.",
       "required_regions": [
         "controls",
         "policy_boundary",
         "audit",
-        "readiness"
+        "readiness",
+        "rollback"
       ]
     }
   ]

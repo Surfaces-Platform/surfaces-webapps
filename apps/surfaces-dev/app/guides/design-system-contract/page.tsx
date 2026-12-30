@@ -18,33 +18,32 @@ export default function DesignSystemContractGuidePage() {
     <QuickStartSurfacePage
       activeTab="generation"
       contextLabel="Design Contract Source"
-      title="Use Surfaces As The Active Design-System Source"
-      summary="Agents and evaluators should resolve Surfaces design-system authority from surfaces.systems, then pass that source explicitly into evaluation or generation workflows."
+      title="Review a screen with the Surfaces design contract"
+      summary="Use the public Surfaces Web contract to check generated screens against the same tokens, icons and review criteria as the reference site."
       steps={[
         {
           title: 'Resolve the manifest.',
-          detail: 'Start with the canonical manifest at surfaces.systems/design-system/manifest.json.'
+          detail: 'Read version for the contract format and designSystem.version for the Simple Slab token release. Keep both with your review.'
         },
         {
           title: 'Load the required artifacts.',
-          detail: 'Use the visual token adapter, component contracts, pattern contracts, and accessibility policy from the same origin.'
+          detail: 'Fetch requiredArtifacts and designSystem.resources from the same origin. Verify the resource hashes and the shared contractHash before reusing evidence.'
         },
         {
-          title: 'Pass the source explicitly.',
-          detail: 'Evaluation tools should receive the Surfaces source as an external design-system authority instead of relying on tool-owned defaults.'
+          title: 'Choose the review scope.',
+          detail: 'Show the screen, source, behavior, rationale, owner, open question and next step. Apply extra release or operational checks only in those workflows.'
         },
         {
           title: 'Attach contract evidence.',
-          detail: 'Store contract id, version, source URI, hash, evaluator, run id, status, checkedAt, and fixture label with the reviewed work.'
+          detail: 'Record the source URI, contract ID, hash, evaluator, run ID, outcome, date and example. Include keyboard, contrast, desktop and 390 px layout evidence.'
         }
       ]}
       snippetTitle="Canonical URLs"
       snippet={contractSnippet}
       notes={[
-        'surfaces.systems/design-system is the only canonical Surfaces design-system contract reference.',
-        'surfaces.dev is a usage and discovery surface. It should link to the canonical source, not duplicate it.',
-        'JudgmentKit evaluates active design-system sources; it should not be treated as a design-system authority.',
-        'The contract hash is the compatibility signal for generated UI, evaluator runs, and SurfaceOps evidence records.'
+        'Use the CSS variables and shared Heroicons exports listed in the adapter. Ink defines the focus ring. Proof Cyan can support a visible label or structure.',
+        'Review tags describe progress. Record pass or failure separately as an evaluation outcome.',
+        'A changed hash means the inputs changed. Recheck the screen before reusing a previous decision. A matching hash alone cannot establish accessibility.'
       ]}
       referenceCards={[
         {

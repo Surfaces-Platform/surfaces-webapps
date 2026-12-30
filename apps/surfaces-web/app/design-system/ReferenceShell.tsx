@@ -711,10 +711,10 @@ function ComponentSpecimen() {
       </label>
       <div className={styles.alertWarning}>The screen needs review context before handoff.</div>
       <table className={styles.table}>
-        <thead><tr><th>Question</th><th>Owner</th><th>Status</th></tr></thead>
+        <thead><tr><th scope="col">Question</th><th scope="col">Owner</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><td>Source</td><td>Design Systems</td><td><ReviewTag tone="visible">Visible</ReviewTag></td></tr>
-          <tr><td>Owner</td><td>Product Design</td><td><ReviewTag tone="review">Review</ReviewTag></td></tr>
+          <tr><th scope="row">Source</th><td>Design Systems</td><td><ReviewTag tone="visible">Visible</ReviewTag></td></tr>
+          <tr><th scope="row">Owner</th><td>Product Design</td><td><ReviewTag tone="review">Review</ReviewTag></td></tr>
         </tbody>
       </table>
     </div>
@@ -745,11 +745,11 @@ function EvidenceTable() {
     <article className={styles.card}>
       <h3>Evidence Table</h3>
       <table className={styles.table}>
-        <thead><tr><th>Check</th><th>Result</th><th>Status</th></tr></thead>
+        <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          {evidenceRows.map(([check, _description, result, status]) => (
+          {evidenceRows.map(([check, , result, status]) => (
             <tr key={check}>
-              <td>{check}</td>
+              <th scope="row">{check}</th>
               <td>{result}</td>
               <td><ReviewTag tone="review">{status}</ReviewTag></td>
             </tr>

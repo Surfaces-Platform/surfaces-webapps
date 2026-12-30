@@ -4,9 +4,9 @@
   "name": "Surfaces Design Contract",
   "canonicalUrl": "https://surfaces.systems/design-system",
   "sourceUri": "https://surfaces.systems/design-system/manifest.json",
-  "updatedAt": "2026-06-23",
+  "updatedAt": "2026-12-29",
   "owner": "Product Systems",
-  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5",
   "requiredArtifacts": {
     "manifest": "/design-system/manifest.json",
     "visualTokenAdapter": "/design-system/visual-token-adapter.json",
@@ -20,13 +20,32 @@
       "note": "Runtime enforcement is intentionally out of scope for v1."
     },
     "ciPolicy": {
-      "status": "metadata-only",
-      "note": "Phase 1 validates artifact presence, hash consistency, and publication only."
+      "status": "enforced",
+      "note": "CI checks source and public files, token resolution, shared icons, review requirements and reference examples. Accessibility evidence still requires review."
     },
     "governance": {
       "status": "metadata-only",
       "owner": "Product Systems",
       "deprecationPolicy": "Breaking changes require a new major version."
+    },
+    "scope": "Surfaces Web public pages and generated-screen review. Release and operational requirements apply only within their named workflows."
+  },
+  "designSystem": {
+    "name": "Simple Slab",
+    "version": "0.2.0",
+    "resources": {
+      "surfaces.tokens.json": {
+        "path": "/design-system/tokens/surfaces.tokens.json",
+        "hash": "sha256-973654bdc0365f8145aa61bf303f2f3c8dac8a8a21ffcaf98e5ea31419b4ad37"
+      },
+      "surfaces.product.tokens.json": {
+        "path": "/design-system/tokens/surfaces.product.tokens.json",
+        "hash": "sha256-04b17d173a867200889eb6d7ad6a62f99918997fb186882677d1dea7a3ae2ffe"
+      },
+      "surfaces.css": {
+        "path": "/design-system/tokens/surfaces.css",
+        "hash": "sha256-150add91885265c4bdd1dfd855fc0e59f4ee1f9fd4463863c73d03154c88cf63"
+      }
     }
   }
 }

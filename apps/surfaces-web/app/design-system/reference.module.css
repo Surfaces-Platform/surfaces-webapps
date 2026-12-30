@@ -672,12 +672,17 @@
   vertical-align: top;
 }
 
-.table th {
+.table thead th {
   color: var(--sp-color-steel);
   font-size: 12px;
   font-weight: 650;
 }
 
+.table tbody th {
+  font-weight: inherit;
+}
+
+.table tbody tr:last-child th,
 .table tr:last-child td {
   border-bottom: 0;
 }
