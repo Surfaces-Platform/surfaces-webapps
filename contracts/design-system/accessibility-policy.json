@@ -1,0 +1,40 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "artifact": "accessibility-policy",
+  "sourceUri": "https://surfaces.systems/design-system/accessibility-policy.json",
+  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5",
+  "standardsProfile": "WCAG 2.2 AA aligned evidence policy",
+  "contrastTargets": {
+    "normalTextMinRatio": 4.5,
+    "largeTextMinRatio": 3,
+    "nonTextMinRatio": 3
+  },
+  "requiredEvidence": [
+    "keyboard navigation",
+    "focus-visible state",
+    "accessible names for controls",
+    "status text not conveyed by color alone",
+    "responsive text and table behavior",
+    "Ink control boundaries and focus rings",
+    "Proof Cyan accompanied by text or structure",
+    "row and column headers for evidence tables",
+    "no page overflow or clipped content at each review width"
+  ],
+  "failureSignals": [
+    "Missing keyboard path for interactive controls.",
+    "Evidence status relies on color alone.",
+    "Contrast evidence is absent for text over custom surfaces.",
+    "Generated UI hides source, decision, or handoff state behind inaccessible disclosure."
+  ],
+  "focus": {
+    "ring": "focus.ring",
+    "boundary": "border.strong",
+    "supportingAccent": "focus.accent",
+    "accentOnly": false
+  },
+  "layoutChecks": [
+    "desktop",
+    "390px"
+  ]
+}

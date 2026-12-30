@@ -1,0 +1,115 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "artifact": "component-contracts",
+  "sourceUri": "https://surfaces.systems/design-system/component-contracts.json",
+  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5",
+  "components": [
+    {
+      "id": "action_button",
+      "label": "Button",
+      "purpose": "Trigger an explicit user or operator action.",
+      "required_states": [
+        "ready",
+        "hover",
+        "focus-visible",
+        "disabled"
+      ],
+      "required_evidence": [
+        "accessible name",
+        "keyboard activation",
+        "disabled behavior",
+        "visible focus",
+        "one primary command"
+      ],
+      "conditional_states": {
+        "async": [
+          "loading"
+        ]
+      },
+      "tokens": "component.button"
+    },
+    {
+      "id": "evidence_table",
+      "label": "Evidence Table",
+      "purpose": "Compare claims, proof, status, and next action.",
+      "required_states": [
+        "empty",
+        "populated"
+      ],
+      "required_evidence": [
+        "row headers",
+        "status labels",
+        "responsive overflow behavior",
+        "column headers"
+      ]
+    },
+    {
+      "id": "status_badge",
+      "label": "Status Badge",
+      "purpose": "Show an evaluation outcome with a text label. Review progress has its own tag.",
+      "required_states": [
+        "passed",
+        "failed",
+        "unproven",
+        "out-of-scope"
+      ],
+      "required_evidence": [
+        "text label",
+        "contrast",
+        "semantic state mapping"
+      ],
+      "scope": "evaluation"
+    },
+    {
+      "id": "media_card",
+      "label": "Media card",
+      "purpose": "Pair a generated screen with the point to inspect.",
+      "tokens": "component.proofMediaCard",
+      "required_evidence": [
+        "screen image",
+        "text alternative",
+        "inspection caption"
+      ]
+    },
+    {
+      "id": "review_tag",
+      "label": "Tag",
+      "purpose": "Identify a visible source, a pending review or a supporting signal.",
+      "scope": "review",
+      "required_states": [
+        "visible",
+        "review",
+        "proof"
+      ],
+      "required_evidence": [
+        "text label",
+        "meaning independent of color"
+      ]
+    },
+    {
+      "id": "question_row",
+      "label": "Question row",
+      "purpose": "Name a concrete question about the source, behavior, owner or next step.",
+      "required_evidence": [
+        "question",
+        "owner",
+        "review status",
+        "row header"
+      ]
+    },
+    {
+      "id": "focus",
+      "label": "Focus",
+      "purpose": "Keep keyboard focus visible on every interactive control.",
+      "required_states": [
+        "focus-visible"
+      ],
+      "required_evidence": [
+        "Ink focus ring",
+        "keyboard navigation"
+      ]
+    }
+  ],
+  "coverage": "Partial coverage of public pages, generated-screen review and evaluation outcomes."
+}

@@ -38,7 +38,7 @@ export const assetBasePath = `${designSystemBasePath}`;
 
 export const currentReference = {
   version: "Version 0.2",
-  updated: "July 5, 2026",
+  updated: "December 29, 2026",
   owner: "Product Systems",
   evidence: "Simple Slab assets, token values, review-copy checks, and responsive checks",
   scope: "Simple Slab identity, public-page tokens, generated-screen review patterns, resources",
@@ -290,6 +290,13 @@ export const resources: ResourceItem[] = [
     preview: "social",
   },
   {
+    title: "Design contract",
+    kind: "JSON / Manifest",
+    href: `${assetBasePath}/manifest.json`,
+    note: "Find the token release, review requirements and checksums for public pages.",
+    preview: "file",
+  },
+  {
     title: "CSS tokens",
     kind: "CSS / Variables",
     href: `${assetBasePath}/tokens/surfaces.css`,
@@ -317,6 +324,7 @@ export const releaseRecordRows = [
   ["Owner", "Design Systems"],
   ["Source", "Renewal policy and product terms"],
   ["Behavior", "Keep state, evidence, and next step visible"],
+  ["Rationale", "The renewal date affects which terms apply."],
   ["Question", "Which customer term survives here?"],
   ["Next step", "Revise the screen before sharing"],
 ] as const;
@@ -374,6 +382,7 @@ export const accessibilityRows = [
 ] as const;
 
 export const changelogItems = [
+  "Linked the v1 design contract to Simple Slab 0.2.0 and added rationale and table headers to the review examples.",
   "Updated public reference to the active Simple Slab identity system.",
   "Replaced retired mark assets with the three-slab geometry.",
   "Aligned public token files with Ink, Ivory, Nickel, Rule, Paper, Muted, Subtle, and Proof Cyan.",

@@ -12,7 +12,8 @@ env:
 jobs:
   validate:
     name: Validate Contract
-    runs-on: ubuntu-latest
+    # The pinned interfacectl Playwright build lacks Chromium for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       pull-requests: read
@@ -50,6 +51,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       
+      - name: Check the Surfaces design contract and its drift tests
+        run: |
+          pnpm run validate:design-contract
+          pnpm run test:design-contract
+
       - name: Build interfacectl
         run: pnpm run interfacectl:build
 
@@ -131,7 +137,8 @@ jobs:
 
   onboarding-browser-smoke:
     name: Onboarding Browser Smoke
-    runs-on: ubuntu-latest
+    # The pinned interfacectl Playwright build lacks Chromium for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     continue-on-error: true
     permissions:
       contents: read
