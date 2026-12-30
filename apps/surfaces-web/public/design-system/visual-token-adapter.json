@@ -1,0 +1,108 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "artifact": "visual-token-adapter",
+  "sourceUri": "https://surfaces.systems/design-system/visual-token-adapter.json",
+  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "mode": "external_design_system",
+  "purpose": "Define Surfaces visual token, typography, and icon evidence for generated interface review.",
+  "token_families": [
+    "surface",
+    "text",
+    "border",
+    "focus",
+    "status",
+    "spacing",
+    "radius"
+  ],
+  "token_roles": [
+    {
+      "role": "surface.canvas",
+      "families": [
+        "surface"
+      ],
+      "usage": "Primary application background."
+    },
+    {
+      "role": "surface.panel",
+      "families": [
+        "surface",
+        "border"
+      ],
+      "usage": "Bounded review, evidence, and reference regions."
+    },
+    {
+      "role": "text.primary",
+      "families": [
+        "text"
+      ],
+      "usage": "Primary readable copy."
+    },
+    {
+      "role": "status.attention",
+      "families": [
+        "status"
+      ],
+      "usage": "Evidence or gate state that needs operator attention."
+    }
+  ],
+  "css_custom_properties": [
+    {
+      "name": "--surfaces-color-canvas",
+      "role": "surface.canvas"
+    },
+    {
+      "name": "--surfaces-color-panel",
+      "role": "surface.panel"
+    },
+    {
+      "name": "--surfaces-color-text",
+      "role": "text.primary"
+    },
+    {
+      "name": "--surfaces-color-border",
+      "role": "border.default"
+    },
+    {
+      "name": "--surfaces-color-focus",
+      "role": "focus.ring"
+    }
+  ],
+  "font_roles": [
+    {
+      "role": "body",
+      "stack": "var(--font-geist-sans), Inter, Arial, sans-serif",
+      "usage": "Default interface copy."
+    },
+    {
+      "role": "mono",
+      "stack": "var(--font-geist-mono), JetBrains Mono, monospace",
+      "usage": "Contract ids, hashes, and diagnostic values."
+    }
+  ],
+  "icon_roles": [
+    "action",
+    "status",
+    "navigation",
+    "evidence"
+  ],
+  "icon_catalog": {
+    "source": "surfaces-design-contract",
+    "library": "lucide",
+    "package": "lucide-react",
+    "version": "repo-approved",
+    "icon_count": 12,
+    "license": "ISC",
+    "notice": "Use only icons documented by the active Surfaces contract package."
+  },
+  "evidence_expectations": [
+    "Name the token roles used by the candidate.",
+    "Confirm typography and icon assets come from this active source.",
+    "Attach contrast, focus, and state evidence when tokens affect readability or operation."
+  ],
+  "failure_signals": [
+    "Local visual tokens replace Surfaces token roles.",
+    "Remote font or icon sources appear without contract authority.",
+    "JudgmentKit fixture tokens or icons are used as a visual source."
+  ]
+}

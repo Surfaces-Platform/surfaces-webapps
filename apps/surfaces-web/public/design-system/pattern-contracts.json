@@ -1,0 +1,42 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "artifact": "pattern-contracts",
+  "sourceUri": "https://surfaces.systems/design-system/pattern-contracts.json",
+  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "patterns": [
+    {
+      "id": "release_record",
+      "label": "Release Record",
+      "purpose": "Show what changed, what evidence supports it, and what remains blocked.",
+      "required_regions": [
+        "summary",
+        "evidence",
+        "decision",
+        "next_action"
+      ]
+    },
+    {
+      "id": "approval_path",
+      "label": "Approval Path",
+      "purpose": "Make decision ownership, gate status, and handoff state inspectable.",
+      "required_regions": [
+        "owner",
+        "reviewer",
+        "gate_status",
+        "handoff"
+      ]
+    },
+    {
+      "id": "control_surface",
+      "label": "Control Surface",
+      "purpose": "Expose controls with policy boundaries, audit state, and rollback context.",
+      "required_regions": [
+        "controls",
+        "policy_boundary",
+        "audit",
+        "readiness"
+      ]
+    }
+  ]
+}

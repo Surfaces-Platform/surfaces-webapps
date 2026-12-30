@@ -1,0 +1,26 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "artifact": "accessibility-policy",
+  "sourceUri": "https://surfaces.systems/design-system/accessibility-policy.json",
+  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "standardsProfile": "WCAG 2.2 AA aligned evidence policy",
+  "contrastTargets": {
+    "normalTextMinRatio": 4.5,
+    "largeTextMinRatio": 3,
+    "nonTextMinRatio": 3
+  },
+  "requiredEvidence": [
+    "keyboard navigation",
+    "focus-visible state",
+    "accessible names for controls",
+    "status text not conveyed by color alone",
+    "responsive text and table behavior"
+  ],
+  "failureSignals": [
+    "Missing keyboard path for interactive controls.",
+    "Evidence status relies on color alone.",
+    "Contrast evidence is absent for text over custom surfaces.",
+    "Generated UI hides source, decision, or handoff state behind inaccessible disclosure."
+  ]
+}

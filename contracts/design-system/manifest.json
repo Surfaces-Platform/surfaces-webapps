@@ -1,0 +1,32 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "name": "Surfaces Design Contract",
+  "canonicalUrl": "https://surfaces.systems/design-system",
+  "sourceUri": "https://surfaces.systems/design-system/manifest.json",
+  "updatedAt": "2026-06-23",
+  "owner": "Product Systems",
+  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "requiredArtifacts": {
+    "manifest": "/design-system/manifest.json",
+    "visualTokenAdapter": "/design-system/visual-token-adapter.json",
+    "componentContracts": "/design-system/component-contracts.json",
+    "patternContracts": "/design-system/pattern-contracts.json",
+    "accessibilityPolicy": "/design-system/accessibility-policy.json"
+  },
+  "metadata": {
+    "runtimeCapabilities": {
+      "status": "metadata-only",
+      "note": "Runtime enforcement is intentionally out of scope for v1."
+    },
+    "ciPolicy": {
+      "status": "metadata-only",
+      "note": "Phase 1 validates artifact presence, hash consistency, and publication only."
+    },
+    "governance": {
+      "status": "metadata-only",
+      "owner": "Product Systems",
+      "deprecationPolicy": "Breaking changes require a new major version."
+    }
+  }
+}

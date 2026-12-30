@@ -1,0 +1,58 @@
+{
+  "contractId": "surfaces.design-contract.v1",
+  "version": "1.0.0",
+  "artifact": "component-contracts",
+  "sourceUri": "https://surfaces.systems/design-system/component-contracts.json",
+  "contractHash": "sha256-584cc17eb51001ab05655620b95aac507c12c8e4f880581652ba30008cd17789",
+  "components": [
+    {
+      "id": "action_button",
+      "label": "Action Button",
+      "purpose": "Trigger an explicit user or operator action.",
+      "required_states": [
+        "ready",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "loading"
+      ],
+      "required_evidence": [
+        "accessible name",
+        "keyboard activation",
+        "disabled behavior"
+      ]
+    },
+    {
+      "id": "evidence_table",
+      "label": "Evidence Table",
+      "purpose": "Compare claims, proof, status, and next action.",
+      "required_states": [
+        "empty",
+        "populated",
+        "failed",
+        "unproven"
+      ],
+      "required_evidence": [
+        "row headers",
+        "status labels",
+        "responsive overflow behavior"
+      ]
+    },
+    {
+      "id": "status_badge",
+      "label": "Status Badge",
+      "purpose": "Expose a bounded state without relying on color alone.",
+      "required_states": [
+        "passed",
+        "failed",
+        "unproven",
+        "out-of-scope"
+      ],
+      "required_evidence": [
+        "text label",
+        "contrast",
+        "semantic state mapping"
+      ]
+    }
+  ]
+}
