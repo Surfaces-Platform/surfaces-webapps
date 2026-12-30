@@ -43,6 +43,7 @@ export default function DesignSystemContractGuidePage() {
       notes={[
         'Use the CSS variables and shared Heroicons exports listed in the adapter. Ink defines the focus ring. Proof Cyan can support a visible label or structure.',
         'Review tags describe progress. Record pass or failure separately as an evaluation outcome.',
+        'For a release record, use Advance when the candidate satisfies the accepted rules, Reject for a clear violation and Hold when the case is unresolved. On Hold, name the issue, owner, next action and reevaluation condition. For example, rerun the keyboard check and reopen review when the trace for this build is attached.',
         'A changed hash means the inputs changed. Recheck the screen before reusing a previous decision. A matching hash alone cannot establish accessibility.'
       ]}
       referenceCards={[

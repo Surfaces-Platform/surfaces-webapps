@@ -1,6 +1,6 @@
 {
   "contractId": "surfaces.design-contract.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "sourceUri": "https://surfaces.systems/design-system/visual-token-adapter.json",
   "artifact": "visual-token-adapter",
   "mode": "external_design_system",
@@ -289,5 +289,5 @@
     "Icon outside the shared catalog.",
     "Color as the only status cue."
   ],
-  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5"
+  "contractHash": "sha256-ce95e3338f483a5461c6f2f1bdb32e5965215cb6cd86525483591aee9446267a"
 }

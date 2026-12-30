@@ -105,6 +105,71 @@ test("review evidence, scope and outcome semantics survive regeneration", () => 
   })), /390px/);
 });
 
+test("generation rejects incomplete or misplaced release rules", () => {
+  function invalid(edit, error) {
+    const input = jsonChange(source + "pattern-contracts.json", ({ patterns }) => {
+      edit(patterns.find(item => item.id === "release_record"), patterns);
+    });
+    assert.throws(() => buildContract(input), error);
+  }
+
+  for (const field of ["owner", "next_action"]) {
+    invalid(record => {
+      record.required_regions = record.required_regions.filter(key => key !== field);
+    }, new RegExp(field));
+  }
+  invalid(record => { delete record.decision_rules.Hold; }, /Invalid release decisions/);
+  invalid(record => { record.decision_rules.Review = {}; }, /Invalid release decisions/);
+  invalid(record => { record.decision_rules.Hold.meaning = " "; }, /Hold requires a meaning/);
+  for (const field of ["unresolved_issue", "reevaluation_condition"]) {
+    invalid(record => { record.required_regions.push(field); }, /outside Hold/);
+    invalid(record => {
+      const hold = record.decision_rules.Hold;
+      hold.additional_required_regions = hold.additional_required_regions.filter(key => key !== field);
+    }, /Hold has incorrect/);
+    for (const decision of ["Advance", "Reject"]) {
+      invalid(record => { record.decision_rules[decision].additional_required_regions.push(field); },
+        new RegExp(decision + " has incorrect"));
+    }
+  }
+  for (const id of ["review_record", "approval_path", "control_surface"]) {
+    invalid((record, patterns) => {
+      patterns.find(item => item.id === id).decision_rules = record.decision_rules;
+    }, /cannot define release decisions/);
+  }
+});
+
+test("the documented Hold requires an issue and reevaluation condition, unlike Advance and Reject", () => {
+  const { patterns } = JSON.parse(read(published + "pattern-contracts.json"));
+  const release = patterns.find(item => item.id === "release_record");
+  const example = read("docs/specs/release-decisions.md").match(/```json\s+([\s\S]*?)```/);
+  assert(example, "Missing release decision example");
+  const hold = JSON.parse(example[1]);
+
+  function check(record) {
+    assert(Object.hasOwn(release.decision_rules, record.decision), "Unknown decision");
+    const rule = release.decision_rules[record.decision];
+    for (const key of [...release.required_regions, ...rule.additional_required_regions]) {
+      assert(typeof record[key] === "string" && record[key].trim(), "Missing " + key);
+    }
+  }
+
+  assert.equal(hold.decision, "Hold");
+  check(hold);
+  for (const field of ["owner", "next_action", "unresolved_issue", "reevaluation_condition"]) {
+    const incomplete = { ...hold };
+    delete incomplete[field];
+    assert.throws(() => check(incomplete), new RegExp(field));
+    assert.throws(() => check({ ...hold, [field]: "  " }), new RegExp(field));
+  }
+  assert.throws(() => check({ ...hold, decision: "Review" }), /Unknown decision/);
+  const common = Object.fromEntries(release.required_regions.map(key => [key, hold[key]]));
+  check({ ...common, decision: "Advance", gate_status: "passed",
+    evidence: "Focus visible on build 42.", next_action: "Proceed." });
+  check({ ...common, decision: "Reject", gate_status: "failed",
+    evidence: "No focus ring on build 42.", next_action: "Restore the ring." });
+});
+
 test("component references and published product dimensions must agree", () => {
   assert.throws(() => buildContract(jsonChange(source + "component-contracts.json", data => {
     data.components.find(item => item.id === "media_card").tokens = "component.unknown";

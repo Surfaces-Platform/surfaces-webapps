@@ -382,6 +382,7 @@ export const accessibilityRows = [
 ] as const;
 
 export const changelogItems = [
+  "Design contract 1.1.0 defines Advance, Hold and Reject for release records. Hold requires an unresolved issue and a condition for reevaluation.",
   "Linked the v1 design contract to Simple Slab 0.2.0 and added rationale and table headers to the review examples.",
   "Updated public reference to the active Simple Slab identity system.",
   "Replaced retired mark assets with the three-slab geometry.",
