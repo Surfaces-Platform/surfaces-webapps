@@ -25,6 +25,18 @@ function byId(items) {
   return records;
 }
 
+const holdRegions = ["unresolved_issue", "reevaluation_condition"];
+
+function validateReleaseRules({ required_regions: regions, decision_rules: rules }) {
+  includesAll(regions, ["summary", "owner", "evidence", "gate_status", "decision", "next_action"], "Release record");
+  assert.deepEqual(Object.keys(rules ?? {}).sort(), ["Advance", "Hold", "Reject"], "Invalid release decisions");
+  for (const [decision, rule] of Object.entries(rules)) {
+    assert(typeof rule?.meaning === "string" && rule.meaning.trim(), decision + " requires a meaning");
+    assert.deepEqual(rule.additional_required_regions, decision === "Hold" ? holdRegions : [],
+      decision + " has incorrect additional required regions");
+  }
+}
+
 function validateRules({ componentContracts, patternContracts, accessibilityPolicy: policy }) {
   const components = byId(componentContracts.components);
   includesAll(Object.keys(components), ["action_button", "media_card", "review_tag", "question_row",
@@ -48,14 +60,16 @@ function validateRules({ componentContracts, patternContracts, accessibilityPoli
   const scopes = { review_record: "generated_screen", approval_path: "generated_screen",
     release_record: "release", control_surface: "operations" };
   for (const [id, scope] of Object.entries(scopes)) assert.equal(patterns[id]?.scope, scope, id + " scope");
-  for (const { scope, required_regions: regions, id } of patternContracts.patterns) {
+  for (const { scope, required_regions: regions, id, decision_rules } of patternContracts.patterns) {
+    assert(id === "release_record" || decision_rules === undefined, id + " cannot define release decisions");
+    for (const key of holdRegions) assert(!regions.includes(key), id + " requires " + key + " outside Hold");
     if (scope === "generated_screen") {
       includesAll(regions, ["owner", "rationale"], id);
       assert(!regions.some(key => ["audit", "gate_status", "rollback"].includes(key)), id + " contains operational requirements");
     }
   }
   includesAll(patterns.review_record.required_regions, ["screen", "source", "behavior", "question", "next_step"], "Review record");
-  includesAll(patterns.release_record.required_regions, ["gate_status", "decision"], "Release record");
+  validateReleaseRules(patterns.release_record);
   includesAll(patterns.control_surface.required_regions, ["audit", "rollback"], "Control surface");
   assert.deepEqual(policy.focus, { ring: "focus.ring", boundary: "border.strong", supportingAccent: "focus.accent", accentOnly: false });
   includesAll(policy.layoutChecks, ["desktop", "390px"], "Viewport evidence");
@@ -81,7 +95,7 @@ export function buildContract(read = readFile) {
   const { release, adapter } = designSystem(read);
   const payloads = {};
   for (const [key, file] of Object.entries(files)) {
-    const header = { contractId: "surfaces.design-contract.v1", version: "1.0.0", sourceUri: base + "/" + file };
+    const header = { contractId: "surfaces.design-contract.v1", version: "1.1.0", sourceUri: base + "/" + file };
     if (key === "visualTokenAdapter") {
       payloads[key] = { ...header, artifact: "visual-token-adapter", ...adapter };
     } else {

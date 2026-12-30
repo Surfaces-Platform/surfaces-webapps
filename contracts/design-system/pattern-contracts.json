@@ -1,9 +1,9 @@
 {
   "contractId": "surfaces.design-contract.v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "artifact": "pattern-contracts",
   "sourceUri": "https://surfaces.systems/design-system/pattern-contracts.json",
-  "contractHash": "sha256-7d78cab8345baa023836aeb2bff70303ed78b717721a40033866a3d7837ed0a5",
+  "contractHash": "sha256-ce95e3338f483a5461c6f2f1bdb32e5965215cb6cd86525483591aee9446267a",
   "patterns": [
     {
       "id": "review_record",
@@ -44,7 +44,7 @@
       "id": "release_record",
       "label": "Release Record",
       "scope": "release",
-      "purpose": "Record an actual release decision and remaining blockers.",
+      "purpose": "Explain whether a release candidate may proceed under the accepted rules and what happens next.",
       "required_regions": [
         "summary",
         "owner",
@@ -52,7 +52,24 @@
         "gate_status",
         "decision",
         "next_action"
-      ]
+      ],
+      "decision_rules": {
+        "Advance": {
+          "meaning": "The accepted rules resolve the case and the candidate satisfies them. Proceed to the next authorized step.",
+          "additional_required_regions": []
+        },
+        "Hold": {
+          "meaning": "The case is unresolved. Pause the candidate and name the observable condition that triggers another review. Meeting it never grants automatic approval.",
+          "additional_required_regions": [
+            "unresolved_issue",
+            "reevaluation_condition"
+          ]
+        },
+        "Reject": {
+          "meaning": "The accepted rules resolve the case and the candidate violates them. Stop this candidate and identify the required correction.",
+          "additional_required_regions": []
+        }
+      }
     },
     {
       "id": "control_surface",
