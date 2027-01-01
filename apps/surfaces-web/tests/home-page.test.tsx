@@ -52,22 +52,8 @@ describe("surfaces.systems home page", () => {
     expect(page.querySelector("h1")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
       "Make every release decision reusable.",
     );
-    expect(
-      page.querySelector(".hero-copy > .eyebrow")?.textContent?.replace(/\s+/g, " ").trim(),
-    ).toBe("For teams turning UI review into reusable guidance");
-    expect(page.querySelector(".hero-copy > .eyebrow + h1")?.id).toBe("hero-title");
-    expect(homepageCss).toMatch(
-      /\.surfaces-homepage \.hero \.eyebrow\s*\{[^}]*text-transform:\s*uppercase;/,
-    );
-    expect(homepageCss).toMatch(
-      /\.surfaces-homepage \.hero \.eyebrow\s*\{[^}]*color:\s*var\(--sp-color-mist\);/,
-    );
-    const heroEyebrowCss = homepageCss.match(
-      /\.surfaces-homepage \.hero \.eyebrow\s*\{([^}]*)\}/,
-    )?.[1];
-    expect(heroEyebrowCss).toBeDefined();
-    expect(heroEyebrowCss).not.toMatch(/border(?:-left|-inline-start)?:/);
-    expect(heroEyebrowCss).not.toMatch(/padding(?:-left|-inline-start)?:/);
+    expect(page.querySelector(".hero-copy > h1:first-child")?.id).toBe("hero-title");
+    expect(page.querySelector(".hero .eyebrow")).toBeNull();
     const heroLead = page.querySelector(".hero-lead")?.textContent?.replace(/\s+/g, " ").trim();
     expect(heroLead).toBe(
       "Resolve clear, repeated violations sooner, so senior judgment stays focused on what’s genuinely new or contested.",
